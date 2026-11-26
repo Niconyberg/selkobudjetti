@@ -1,0 +1,36 @@
+{
+ "id": "kuphi",
+ "kuvaus": "Kuntatalouden peruspalvelujen hintaindeksi (KUPHI) 2015 = 100, neljännesvuosien keskiarvo; vain täydet vuodet. Palvelujen yksikkökustannukset muunnetaan toiselle vuodelle tällä indeksillä. Kuvaa kuntatalouden kustannuksia; vuodesta 2023 sote-palvelut tuottavat hyvinvointialueet, joille ei ole vastaavaa julkaistua hintaindeksiä.",
+ "lahde": {
+  "nimi": "Tilastokeskus: julkisten menojen hintaindeksi, KUPHI (11m7)",
+  "url": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__jmhi/statfin_jmhi_pxt_11m7.px/",
+  "api": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/jmhi/11m7.px",
+  "paivitetty": "2026-10-30T06:00:00Z",
+  "lisenssi": {
+   "nimi": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.fi"
+  },
+  "haettu": "2026-11-26"
+ },
+ "yksikko": "indeksi 2015 = 100",
+ "sarakkeet": [
+  "vuosi",
+  "tunnus",
+  "arvo"
+ ],
+ "ennakko": [],
+ "revisiot": [],
+ "rivit": [
+  [2015,"kuphi",100],
+  [2016,"kuphi",99.58],
+  [2017,"kuphi",98.5],
+  [2018,"kuphi",99.88],
+  [2019,"kuphi",101.98],
+  [2020,"kuphi",103.07],
+  [2021,"kuphi",105.63],
+  [2022,"kuphi",109.53],
+  [2023,"kuphi",113.98],
+  [2024,"kuphi",117.65],
+  [2025,"kuphi",120.68]
+ ]
+}

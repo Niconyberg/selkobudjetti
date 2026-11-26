@@ -1,0 +1,57 @@
+{
+ "kuvaus": "Syvätiedot yhtiöistä: verot ajan yli (historia) ja yhtiön verot kerroksittain (ketjut). Avain = yhtiön nimen slug. Vain yhtiötason tietoja: ei henkilöitä eikä henkilöryhmiä. Vain lähteistetyt jaksot; puuttuvia vuosia ei arvioida. Kerros, jolla laskettu = \"historia\", lasketaan moottorissa yhtiön vuosista (avoin data + lähteistetyt jaksot).",
+ "lahde": {
+  "nimi": "Koottu mediassa julkaistuista verotiedoista, ks. jaksokohtaiset lähteet",
+  "url": "https://yle.fi/a/3-9910143",
+  "huomio": "Jaksot ovat aukkoisia: summa on alaraja, ei koko historia. Ketjun kerrokset menevät osin päällekkäin, eikä niitä lasketa yhteen."
+ },
+ "historia": {
+  "supercell": [
+   {
+    "jakso": "2012–2016",
+    "verot": 622000000,
+    "lahde": {
+     "nimi": "Yle: Supercellin viisi vuotta (2017)",
+     "url": "https://yle.fi/a/3-9910143"
+    }
+   },
+   {
+    "jakso": "2024",
+    "verot": 41000000,
+    "lahde": {
+     "nimi": "Supercellin tulosjulkistus 2025 (Game World Observer)",
+     "url": "https://gameworldobserver.com/2026/02/10/supercells-ceo-on-the-results-of-2025-it-was-almost-a-record-year"
+    }
+   },
+   {
+    "jakso": "2025",
+    "verot": 216400000,
+    "lahde": {
+     "nimi": "Finanssiala & Deloitte 2025 (Verkkouutiset)",
+     "url": "https://www.verkkouutiset.fi/a/tassa-ovat-suomen-suurimmat-yhteisoveron-maksajat/"
+    }
+   }
+  ]
+ },
+ "ketjut": [
+  {
+   "nimi": "Supercell",
+   "jasenet": [
+    "supercell"
+   ],
+   "kerrokset": [
+    {
+     "nimi": "Yhtiön yhteisövero",
+     "jakso": "2012–2016, 2024–2025",
+     "verot": 879400000,
+     "vahintaan": true,
+     "lahde": {
+      "nimi": "Yle: Supercellin viisi vuotta (2017)",
+      "url": "https://yle.fi/a/3-9910143"
+     },
+     "laskettu": "historia"
+    }
+   ]
+  }
+ ]
+}

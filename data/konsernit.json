@@ -1,0 +1,51 @@
+{
+ "verovuosi": 2025,
+ "vero": "yhteisövero",
+ "lahde": {
+  "nimi": "Finanssiala ry & Deloitte: suurimmat yhteisöveron maksajat 2025 (City.fi)",
+  "url": "https://www.city.fi/arki/suomen-suurimmat-veronmaksajat-julki-peliyhtio-loi-pankkijatin/",
+  "huomio": "Konsernitason summat. Verohallinnon avoin data on yhtiökohtaista. Vain yhteisövero; ei arvonlisäveroa, työnantajamaksuja tai palkoista pidätettyjä veroja."
+ },
+ "yritykset": [
+  {
+   "nimi": "OP Pohjola",
+   "verot": 338600000
+  },
+  {
+   "nimi": "Supercell",
+   "verot": 216400000
+  },
+  {
+   "nimi": "Nordea",
+   "verot": 200100000
+  },
+  {
+   "nimi": "Bayer",
+   "verot": 143000000
+  },
+  {
+   "nimi": "S-ryhmä",
+   "verot": 142600000
+  },
+  {
+   "nimi": "K-ryhmä",
+   "verot": 122500000
+  },
+  {
+   "nimi": "Orion",
+   "verot": 117000000
+  },
+  {
+   "nimi": "Sandvik",
+   "verot": 111000000
+  },
+  {
+   "nimi": "ABB",
+   "verot": 91300000
+  },
+  {
+   "nimi": "Danske Bank",
+   "verot": 89500000
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "kuvaus": "Sivuston julkinen osoite ilman loppukauttaviivaa. Tarvitaan jakolinkkeihin ja jakokuviin (scripts/build-share.mjs). Jätä tyhjäksi, kunnes osoite on päätetty.",
+ "url": "",
+ "nimi": "Selkobudjetti"
+}

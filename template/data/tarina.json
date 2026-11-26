@@ -1,0 +1,31 @@
+{
+ "kuvaus": "Tarinan oma sisältö. pysahdykset = verosummat, joita tarina vertailee (nimi, ala, verot euroina). Jokaisella omalla luvulla on oltava lähde.",
+ "tekstit": {
+  "tag": "Esimerkki",
+  "otsikko": "Oma tarina",
+  "alaotsikko": "Kolme esimerkkisummaa",
+  "moottori": "Luvut ja laskenta: Selkobudjetti"
+ },
+ "lahde": {
+  "nimi": "Esimerkkiluvut, ei todellisia",
+  "url": "https://github.com/",
+  "huomio": "Korvaa omalla lähteistetyllä aineistolla."
+ },
+ "pysahdykset": [
+  {
+   "nimi": "10 000 €",
+   "ala": "esimerkki",
+   "verot": 10000
+  },
+  {
+   "nimi": "1 M€",
+   "ala": "esimerkki",
+   "verot": 1000000
+  },
+  {
+   "nimi": "100 M€",
+   "ala": "esimerkki",
+   "verot": 100000000
+  }
+ ]
+}

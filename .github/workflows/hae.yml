@@ -1,0 +1,61 @@
+name: Fetch data
+
+# Hakee sarjat virallisista rajapinnoista ja avaa (tai päivittää) pull requestin, jos jokin muuttui.
+# Ei koskaan julkaise suoraan: muutokset tulevat sivulle vasta, kun PR yhdistetään.
+# Vaatii asetuksen: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+# Huom: GITHUB_TOKENilla avattu PR ei käynnistä validate-tarkistusta; validointi ajetaan tässä ennen PR:ää.
+on:
+  schedule:
+    - cron: '17 4 3 * *'   # kuun 3. päivä 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: fetch-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HAARA: data/haku
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/testit.mjs
+      - name: Fetch (a failing source does not block the others)
+        run: HAE_VIRHEET=/tmp/virheet.txt node scripts/hae.mjs
+      - run: node scripts/validate.mjs
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- data)" ]; then
+            echo "Ei muutoksia."
+            if [ -s /tmp/virheet.txt ]; then cat /tmp/virheet.txt; exit 1; fi
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$HAARA"
+          git add data
+          git commit -m "Update data from official sources"
+          git push --force -u origin "$HAARA"
+          {
+            echo "Automaattinen haku virallisista rajapinnoista. Tarkista ennen yhdistämistä:"
+            echo
+            echo '```'
+            git diff --stat "origin/${{ github.event.repository.default_branch }}" -- data
+            echo '```'
+            echo
+            echo "Tarkentuneet ja poistuneet arvot näkyvät kunkin tiedoston \`revisiot\`-listassa."
+            if [ -s /tmp/virheet.txt ]; then echo; echo "**Epäonnistuneet aineistot** (muut päivitetty):"; echo '```'; cat /tmp/virheet.txt; echo '```'; fi
+          } > /tmp/pr.md
+          if gh pr view "$HAARA" >/dev/null 2>&1; then gh pr edit "$HAARA" --body-file /tmp/pr.md
+          else gh pr create --title "Data update" --body-file /tmp/pr.md --head "$HAARA"; fi

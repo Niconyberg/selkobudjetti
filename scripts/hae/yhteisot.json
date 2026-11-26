@@ -1,0 +1,13 @@
+{
+ "kuvaus": "Verohallinnon yhteisöluetteloiden osoitteet verovuosittain (https://vero.fi/tietoa-verohallinnosta/tilastot/avoin_dat/). Uusi vuosi julkaistaan marraskuussa: lisää osoite tähän (vuosipaivitys-skill); muuttunut osoite haetaan uudelleen. raja = pienin mukaan otettava maksuunpantu vero euroina. poisToimialat = valinnainen TOL-päätoimialan etuliitteiden lista, joiden yhtiöt jätetään pois (päätoimiala haetaan silloin YTJ:stä); tyhjä = Verohallinnon julkiset tiedot sellaisenaan.",
+ "raja": 10000000,
+ "poisToimialat": [],
+ "luettelot": {
+  "2020": "https://vero.fi/contentassets/a7b04897ccd44feda446bd1894c1fd74/verohallinto_yhteisojen-tuloverotuksen-julkiset-tiedot-2020.csv",
+  "2021": "https://vero.fi/contentassets/a7b04897ccd44feda446bd1894c1fd74/verohallinto_yhteisojen-tuloverotuksen-julkiset-tiedot-2021.csv",
+  "2022": "https://vero.fi/contentassets/a7b04897ccd44feda446bd1894c1fd74/verohallinto_yhteisojen-tuloverotuksen-julkiset-tiedot-2022.csv",
+  "2023": "https://vero.fi/contentassets/a7b04897ccd44feda446bd1894c1fd74/yhteiso-tuloverotus-julk-2023.csv",
+  "2024": "https://vero.fi/contentassets/a7b04897ccd44feda446bd1894c1fd74/yhteis%C3%B6_tuloverotus_julk_2024.csv",
+  "2025": "https://vero.fi/contentassets/a7b04897ccd44feda446bd1894c1fd74/yhteiso_tuloverotus_julk_2025.csv"
+ }
+}

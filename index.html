@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selkobudjetti</title>
+<link rel="stylesheet" href="engine/style.css">
+</head>
+<body>
+<!-- Tekstit: data/ui.json (data-t="avain.polku"). Luvut: data/*.json. Palikat: engine/ui.js. -->
+<header class="hero slim"><div class="wrap"><p class="tag" id="tag"></p><h1 data-t="otsikko"></h1></div></header>
+<main>
+  <section class="band linen" id="jakauma"><div class="wrap">
+    <div class="jhead"><h2 data-t="jakauma.otsikko"></h2><div class="mode" id="mode" role="group"></div></div>
+    <div class="yrow" id="valitsin"></div>
+    <div id="liuku"></div>
+    <form id="own" class="own"><label for="ownTax" data-t="jakauma.oma"></label><div><input id="ownTax" type="number" inputmode="numeric" min="0" step="1"><button type="submit">→</button></div></form>
+  </div></section>
+  <section class="band ink" id="vaikutus"><div class="wrap" id="nakyma"></div></section>
+  <section class="band white" id="ajassa"><div class="wrap" id="aika"></div></section>
+  <section class="band linen notes"><div class="wrap" id="alaviitteet"></div></section>
+</main>
+<footer class="foot"><div class="wrap" data-t="footer"></div></footer>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

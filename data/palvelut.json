@@ -1,0 +1,213 @@
+{
+ "kuvaus": "Palvelut, joihin verosumma muunnetaan. Jokainen kortti kertoo, mitä KOKO verosummalla saisi tätä palvelua – kortit ovat vaihtoehtoja, eivät summa. Järjestys: yksikköhinnan mukaan. Hinta on lähteen vuodelta (vuosi). Muille vuosille se muunnetaan indeksillä (kuphi = kuntatalouden peruspalvelujen hintaindeksi, khi = kuluttajahintaindeksi) ja merkitään arvioksi; indeksi null = vain lähteen vuosi. laskettu = hinta johdetaan valitun vuoden menoista. Valinnainen arki-kenttä muuntaa luvun ihmisen mittakaavaan. {hinta} selitteessä korvataan valitun vuoden hinnalla.",
+ "palvelut": [
+  {
+   "id": "neuvola",
+   "otsikko": "Äitiys- ja lastenneuvola",
+   "yksikko": "neuvolakäyntiä",
+   "hinta": 121,
+   "vuosi": 2024,
+   "indeksi": "kuphi",
+   "selite": "terveydenhoitajan neuvolakäynti (41–60 min), kansallinen keskiarvo 2024",
+   "kyselyKohta": "äitiys- ja lastenneuvola",
+   "lahde": {
+    "nimi": "THL: kansalliset yksikkökustannukset 2024 (Verkkouutiset)",
+    "url": "https://www.verkkouutiset.fi/a/nain-paljon-yksi-hoitovuorokausi-maksaa-yksikkokustannukset-julkaistiin/"
+   }
+  },
+  {
+   "id": "laakari",
+   "otsikko": "Terveyskeskus",
+   "yksikko": "lääkärikäyntiä",
+   "hinta": 125,
+   "vuosi": 2024,
+   "indeksi": "kuphi",
+   "selite": "perustason lääkärikäynti (1–20 min), kansallinen keskiarvo 2024",
+   "kyselyKohta": "perusterveydenhuolto",
+   "lahde": {
+    "nimi": "THL: kansalliset yksikkökustannukset 2024 (Verkkouutiset)",
+    "url": "https://www.verkkouutiset.fi/a/nain-paljon-yksi-hoitovuorokausi-maksaa-yksikkokustannukset-julkaistiin/"
+   },
+   "arki": {
+    "jakaja": 365,
+    "yksikko": "lääkärikäyntiä joka ikinen päivä vuoden ajan",
+    "selite": "{hinta} € / käynti"
+   }
+  },
+  {
+   "id": "vanhus",
+   "otsikko": "Vanhustenhoito",
+   "yksikko": "hoivakotivuorokautta vanhukselle",
+   "hinta": 200,
+   "vuosi": 2024,
+   "indeksi": "kuphi",
+   "selite": "iäkkäiden ympärivuorokautinen palveluasuminen, kansallinen keskiarvo 2024",
+   "kyselyKohta": "vanhustenhoito",
+   "lahde": {
+    "nimi": "THL: kansalliset yksikkökustannukset 2024 (Verkkouutiset)",
+    "url": "https://www.verkkouutiset.fi/a/nain-paljon-yksi-hoitovuorokausi-maksaa-yksikkokustannukset-julkaistiin/"
+   },
+   "arki": {
+    "jakaja": 365,
+    "yksikko": "vanhuksen hoivakotipaikkaa koko vuodeksi",
+    "selite": "{hinta} € / vrk × 365",
+    "seliteYksi": "{hinta} € / vrk"
+   }
+  },
+  {
+   "id": "ensihoito",
+   "otsikko": "Ambulanssi",
+   "yksikko": "ensihoitotehtävää",
+   "hinta": 285,
+   "vuosi": 2022,
+   "indeksi": "kuphi",
+   "selite": "ensihoitotehtävän kustannus Keski-Suomen hyvinvointialueella 2022 – valtakunnallista keskiarvoa ei julkaista",
+   "kyselyKohta": "hälytyspalvelut",
+   "lahde": {
+    "nimi": "Keski-Suomen hyvinvointialue: ensihoidon palvelutasopäätös 2024–2027",
+    "url": "https://www.hyvaks.fi/sites/default/files/2024-09/Ensihoidon%20palvelutasop%C3%A4%C3%A4t%C3%B6s%202024-2027.pdf"
+   },
+   "arki": {
+    "jakaja": 365,
+    "yksikko": "ambulanssin hälytystä joka päivä vuoden ajan",
+    "selite": "{hinta} € / tehtävä (Keski-Suomi)"
+   }
+  },
+  {
+   "id": "sairaala",
+   "otsikko": "Sairaalahoito",
+   "yksikko": "sairaalavuorokautta",
+   "hinta": 449,
+   "vuosi": 2024,
+   "indeksi": "kuphi",
+   "selite": "perustason vuodeosaston hoitovuorokausi 2024 – erikoissairaanhoidon vuorokausi on tätä kalliimpi",
+   "kyselyKohta": "erikoissairaanhoito",
+   "lahde": {
+    "nimi": "THL: kansalliset yksikkökustannukset 2024 (Verkkouutiset)",
+    "url": "https://www.verkkouutiset.fi/a/nain-paljon-yksi-hoitovuorokausi-maksaa-yksikkokustannukset-julkaistiin/"
+   }
+  },
+  {
+   "id": "lastensuojelu",
+   "otsikko": "Lastensuojelu",
+   "yksikko": "vuorokautta lastensuojelulaitoksessa",
+   "hinta": 480,
+   "vuosi": 2024,
+   "indeksi": "kuphi",
+   "selite": "lastensuojelun laitoshoidon hoitovuorokausi, kansallinen keskiarvo 2024",
+   "kyselyKohta": "lastensuojelu",
+   "lahde": {
+    "nimi": "THL: kansalliset yksikkökustannukset 2024 (Verkkouutiset)",
+    "url": "https://www.verkkouutiset.fi/a/nain-paljon-yksi-hoitovuorokausi-maksaa-yksikkokustannukset-julkaistiin/"
+   },
+   "arki": {
+    "jakaja": 365,
+    "yksikko": "lapsen paikkaa lastensuojelulaitoksessa koko vuodeksi",
+    "selite": "{hinta} € / vrk × 365",
+    "seliteYksi": "{hinta} € / vrk"
+   }
+  },
+  {
+   "id": "mieli",
+   "otsikko": "Mielenterveys",
+   "yksikko": "masennuksen sairaalahoitojaksoa",
+   "hinta": 8412,
+   "vuosi": 2024,
+   "indeksi": "kuphi",
+   "selite": "aikuispsykiatria, masennuksen hoitojakso (keskim. 15 vrk), kansallinen keskiarvo 2024",
+   "kyselyKohta": "mielenterveyspalvelut",
+   "lahde": {
+    "nimi": "THL: yksikkökustannukset, aikuispsykiatria 2024",
+    "url": "https://thl.fi/data-ja-tilastot/sote-talous/yksikkokustannukset"
+   },
+   "arki": {
+    "jakaja": 1,
+    "yksikko": "masennuksen sairaalahoitojaksoa",
+    "selite": "{hinta} € / hoitojakso"
+   }
+  },
+  {
+   "id": "tyoton",
+   "otsikko": "Työttömän perusturva",
+   "yksikko": "vuotta yleistukea työttömälle",
+   "hinta": 9600,
+   "vuosi": 2026,
+   "indeksi": "khi",
+   "selite": "yleistuki 37,21 € / pv ≈ 800 € / kk × 12",
+   "lahde": {
+    "nimi": "Kela: yleistuki",
+    "url": "https://www.kela.fi/ajankohtaista/hallitus-esittaa-uutta-yleistukea-1.5.2026-alkaen",
+    "huomio": "Hallituksen esittämä taso (voimaan 1.5.2026); tarkista lopullinen."
+   }
+  },
+  {
+   "id": "koulu",
+   "otsikko": "Peruskoulu",
+   "yksikko": "oppilaan kouluvuotta",
+   "hinta": 11650,
+   "vuosi": 2024,
+   "indeksi": "kuphi",
+   "selite": "peruskoulun kustannus oppilasta kohden vuodessa 2024",
+   "kyselyKohta": "peruskoulu",
+   "lahde": {
+    "nimi": "Opetushallitus: koulutuksen kustannukset 2024",
+    "url": "https://www.oph.fi/fi/uutiset/2025/koulutuksen-kustannukset-kasvoivat-edellisvuosia-vahemman-vuonna-2024"
+   },
+   "arki": {
+    "jakaja": 279,
+    "yksikko": "keskikokoista peruskoulua koko vuodeksi",
+    "selite": "peruskoulussa on keskimäärin 279 oppilasta (OPH 2025)"
+   }
+  },
+  {
+   "id": "elake",
+   "otsikko": "Eläkkeet",
+   "yksikko": "vuotta keskimääräistä eläkettä",
+   "hinta": 25656,
+   "vuosi": 2025,
+   "indeksi": null,
+   "selite": "keskieläke 2 138 € / kk × 12 (2025)",
+   "lahde": {
+    "nimi": "ETK & Kela: keskieläke 2025 (Taloustaito)",
+    "url": "https://www.taloustaito.fi/tyo-elake/keskielake-ylitti-2-100-euroa--suurimmat-elakkeet-maksettiin-uudellamaalla/"
+   },
+   "arki": {
+    "jakaja": 1,
+    "yksikko": "eläkeläisen eläkettä koko vuodeksi",
+    "selite": "keskieläke {hinta} € / vuosi"
+   }
+  },
+  {
+   "id": "turva",
+   "otsikko": "Poliisi ja pelastus",
+   "yksikko": "tuntia koko Suomen poliisia, pelastusta, oikeuslaitosta ja vankiloita",
+   "hinta": 415868,
+   "laskettu": {
+    "tehtava": "G03"
+   },
+   "selite": "järjestys ja turvallisuus 3 643 M€ vuonna 2024 ÷ 8 760 tuntia",
+   "kyselyKohta": "poliisi ja palokunta",
+   "lahde": {
+    "nimi": "Tilastokeskus: julkisyhteisöjen menot tehtävittäin (12a6)",
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__jmete/statfin_jmete_pxt_12a6.px/",
+    "huomio": "Hinta = tehtävän menot ÷ vuoden tunnit, sama vuosi kuin valittu."
+   }
+  },
+  {
+   "id": "puolustus",
+   "otsikko": "Puolustus",
+   "yksikko": "tuntia Suomen koko puolustusta",
+   "hinta": 488242,
+   "laskettu": {
+    "tehtava": "G02"
+   },
+   "selite": "puolustusmenot 4 277 M€ vuonna 2024 ÷ 8 760 tuntia",
+   "kyselyKohta": "puolustus",
+   "lahde": {
+    "nimi": "Tilastokeskus: julkisyhteisöjen menot tehtävittäin (12a6)",
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__jmete/statfin_jmete_pxt_12a6.px/",
+    "huomio": "Hinta = tehtävän menot ÷ vuoden tunnit, sama vuosi kuin valittu."
+   }
+  }
+ ]
+}

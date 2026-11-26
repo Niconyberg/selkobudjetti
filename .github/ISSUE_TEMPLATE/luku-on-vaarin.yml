@@ -1,0 +1,34 @@
+name: Luku on väärin
+description: Ilmoita luvusta, joka ei vastaa lähdettään.
+labels: [data]
+body:
+  - type: input
+    id: missa
+    attributes:
+      label: Missä luku näkyy?
+      description: Näkymä, vuosi ja maksaja tai tiedosto (esim. "Tulonsaajat, 2024, 10. tulokymmenys" tai "data/verot.json").
+    validations:
+      required: true
+  - type: input
+    id: nyt
+    attributes:
+      label: Mitä sivu näyttää?
+    validations:
+      required: true
+  - type: input
+    id: oikein
+    attributes:
+      label: Mikä luvun pitäisi olla?
+    validations:
+      required: true
+  - type: input
+    id: lahde
+    attributes:
+      label: Lähde
+      description: Linkki viralliseen lähteeseen, josta oikean luvun voi tarkistaa.
+    validations:
+      required: true
+  - type: textarea
+    id: lisaa
+    attributes:
+      label: Muuta
