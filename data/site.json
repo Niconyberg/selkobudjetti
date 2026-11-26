@@ -1,5 +1,5 @@
 {
- "kuvaus": "Sivuston julkinen osoite ilman loppukauttaviivaa. Tarvitaan jakolinkkeihin ja jakokuviin (scripts/build-share.mjs). Jätä tyhjäksi, kunnes osoite on päätetty.",
- "url": "",
+ "kuvaus": "Sivuston julkinen osoite ilman loppukauttaviivaa. Tarvitaan jakolinkkeihin ja jakokuviin.",
+ "url": "https://niconyberg.github.io/selkobudjetti",
  "nimi": "Selkobudjetti"
 }
