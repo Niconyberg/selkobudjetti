@@ -31,16 +31,16 @@
   "yht": "yhteensä"
  },
  "jakauma": {
-  "otsikko": "Tulo- ja yhteisöverot maksajittain",
+  "otsikko": "Paljonko veroa eri maksajat maksavat?",
   "henkilot": "Tulonsaajat",
   "yritykset": "Yritykset",
-  "asteikko": "€ / maksaja, logaritminen asteikko",
-  "oma": "Omat tuloverosi verotuspäätöksestä (ilman kirkollisveroa), € / vuosi",
-  "keskiarvo": "tuloverot keskimäärin / hlö",
+  "asteikko": "Pylvään korkeus = veroa yhtä maksajaa kohden (logaritminen asteikko)",
+  "oma": "Tai kirjoita omat tuloverosi verotuspäätöksestä (ilman kirkollisveroa), euroa vuodessa",
+  "keskiarvo": "Tuloverot keskimäärin henkilöä kohden",
   "hloa": "henkilöä",
   "yht": "yhteensä",
   "sina": "Antamasi summa",
-  "lahin": "lähin ryhmä",
+  "lahin": "lähin tuloryhmä",
   "sija": "suurin",
   "tuloverot": "tuloverot",
   "kymmenys": "10 % tulonsaajista",
@@ -48,24 +48,34 @@
   "raja": "veronalaiset tulot ≥ {raja} €",
   "yhteisovero": "yhteisövero (maksuunpantu)",
   "vuodet": "Verovuodet",
-  "nayta": "Näytä"
+  "nayta": "Näytä",
+  "ohje": "Henkilöiden tuloverot tuloryhmittäin tai suurimpien yritysten yhteisöverot. Valitse ryhmä tai yritys napauttamalla pylvästä tai siirtämällä liukusäädintä."
  },
  "vaikutus": {
-  "verot": "verot",
-  "ihmiset": "asukkaan veroilla rahoitetut julkiset menot vuodeksi",
-  "ihmisetOsa": "yhden asukkaan veroilla rahoitetuista julkisista menoista vuodeksi",
-  "kunta": "asukasta",
-  "aika": "kaikista julkisista menoista",
-  "elama": "80 vuoden veroilla rahoitetut julkiset menot asukasta kohden, vuoden {v} tasolla",
-  "elamaOsa": "yhden asukkaan 80 vuoden veroilla rahoitetuista julkisista menoista, vuoden {v} tasolla",
-  "pallo": "● = {n} hlö",
-  "vrk": "○ = 24 h",
-  "arki": "Koko summa yhtenä palveluna, vuoden {v} hinnoin",
+  "verot": "Verot",
+  "ihmiset": "asukkaan julkiset menot vuodeksi",
+  "ihmisetOsa": "yhden asukkaan julkisista menoista vuodeksi",
+  "kunta": "Suurin kunta, jossa asuu tätä vähemmän ihmisiä: {kunta} ({n} asukasta, {v})",
+  "aika": "Näin kauan summa riittäisi kaikkiin julkisiin menoihin.",
+  "elama": "ihmiselämän julkiset menot",
+  "elamaOsa": "yhden ihmisen koko elämän julkisista menoista",
+  "pallo": "● = {n} asukas",
+  "vrk": "Julkiset menot ovat {pm} minuutissa. Koko ympyrä = vuorokausi.",
+  "arki": "Jos koko summa käytettäisiin yhteen palveluun (vuoden {v} hinnoin)",
   "jaa": "Kopioi linkki",
   "kopioitu": "Kopioitu",
   "arvio": "arvio: lähteen hinta {v}, muunnettu hintaindeksillä",
-  "rajaus": "Lakisääteinen maksaja, ei sitä, kuka veron lopulta kantaa. Mukana vain tulovero (henkilöt) tai yhteisövero (yritykset); ei arvonlisäveroa eikä työnantajamaksuja.",
-  "jako": "Julkiset menot {v}: {menot} asukasta kohden – veroilla {verot}, muilla tuloilla {muut}, alijäämällä {velka}. Muunnokset käyttävät veroilla rahoitettua osaa."
+  "rajaus": "Maksaja on veron lakisääteinen maksaja, ei välttämättä se, joka veron lopulta kantaa. Mukana on vain tulovero (henkilöt) tai yhteisövero (yritykset), ei esimerkiksi arvonlisäveroa tai työnantajamaksuja.",
+  "jako": "Vuonna {v} julkiset menot olivat {menot} asukasta kohden. Siitä {verot} rahoitettiin veroilla, {muut} muilla tuloilla ja {velka} alijäämällä eli nettoluotonotolla. Yllä olevat vertailut käyttävät vain veroilla rahoitettua osaa.",
+  "otsikot": {
+   "ihmiset": "Yhden asukkaan vuosi",
+   "aika": "Kaikki julkiset menot",
+   "elama": "Yksi ihmiselämä (80 vuotta)"
+  },
+  "ihmisetSelite": "Laskettu veroilla rahoitetusta osasta: {pa} asukasta kohden vuonna {v}.",
+  "palloOsa": "Koko ympyrä = yhden asukkaan vuosi",
+  "elamaSelite": "Vuoden {v} tasolla. Koko ympyrä = 80 vuotta.",
+  "elamaPallo": "Vuoden {v} tasolla. ● = {n} ihmiselämä"
  },
  "laskenta": {
   "otsikko": "Laskenta",
@@ -115,7 +125,7 @@
   "ketju": "verot kerroksittain",
   "hv": "henkilövuotta veroilla rahoitettuja julkisia menoja",
   "tiedossa": "lähteistetyt jaksot",
-  "merkki": "● = syvätiedot"
+  "merkki": "● = lisää lähteistettyjä verotietoja"
  },
  "alaviitteet": {
   "otsikko": "Alaviitteet · {v}",
@@ -144,33 +154,33 @@
   "seur": "Seuraava vuosi"
  },
  "ajassa": {
-  "otsikko": "Ajassa",
+  "otsikko": "Julkiset menot vuosittain",
   "sarja": "Sarja",
   "rahoitus": "Menot ja rahoitus",
   "menot": "menot",
   "mittarit": {
    "asukas": {
     "lyhyt": "€ / asukas",
-    "pitka": "€ asukasta kohden, vuoden {perus} rahassa (kuluttajahintaindeksi)"
+    "pitka": "Euroa asukasta kohden vuoden {perus} rahanarvossa (inflaatio poistettu kuluttajahintaindeksillä)"
    },
    "bkt": {
     "lyhyt": "% BKT",
-    "pitka": "osuus bruttokansantuotteesta"
+    "pitka": "Osuus bruttokansantuotteesta (BKT)"
    },
    "nimellinen": {
     "lyhyt": "€",
-    "pitka": "euroa, käyvin hinnoin"
+    "pitka": "Euroa, kunkin vuoden hinnoin (inflaatiota ei poistettu)"
    }
   },
   "verot": "verot ja maksut",
   "muut": "muut tulot",
-  "velka": "alijäämä",
+  "velka": "alijäämä (nettoluotonotto)",
   "muutos": "Muutos edellisestä vuodesta",
   "nimellinen": "nimellinen",
   "reaalinen": "reaalinen",
   "perAsukasReaali": "reaalinen / asukas",
   "bktOsuus": "BKT:sta",
-  "selite": "* = ennakkotieto. Pylväs = vuoden menot rahoituslähteittäin; ylijäämävuosina menot jaetaan verojen ja muiden tulojen kesken tulojen suhteessa. Valitse vuosi napauttamalla pylvästä tai nuolinäppäimillä."
+  "selite": "* = ennakkotieto, voi vielä tarkentua. Pylväs näyttää vuoden julkiset menot ja sen, millä ne rahoitettiin. Ylijäämävuosina (tulot suuremmat kuin menot) menot jaetaan verojen ja muiden tulojen kesken niiden suhteessa. Valitse vuosi napauttamalla pylvästä tai nuolinäppäimillä."
  },
  "tehtavat": {
   "G10": {

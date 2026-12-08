@@ -74,7 +74,7 @@ export function jakauma(el, pysahdykset, ctx, opts = {}) {
   el.innerHTML = `<div class="cols">${P.map((p, i) => `<button type="button" tabindex="-1" class="col${p.yks ? ' yks' : ''}${opts.syva && opts.syva(p) ? ' syva' : ''}" data-i="${i}" title="${esc(p.nimi)}: ${esc(eur(p.verot))}">
       <span>${esc(eur(p.verot))}</span><i style="height:${((Math.log10(p.verot) - lo) / (hi - lo) * 86).toFixed(1)}%"></i></button>`).join('')}</div>
     <input type="range" class="slider" min="0" max="${P.length - 1}" step="1" style="margin-inline:${m};width:calc(100% - 2 * ${m})" aria-label="${esc(U.jakauma.otsikko)}">
-    <div class="ends"><span>${esc(P[0].nimi)}</span><span class="scale">${esc(U.jakauma.asteikko)}${opts.syva ? ' · ' + esc(U.syva.merkki) : ''}</span><span>${esc(P[P.length - 1].nimi)}</span></div>`;
+    <div class="ends"><span>${esc(P[0].nimi)}</span><span class="scale">${esc(U.jakauma.asteikko)}${opts.syva && P.some(opts.syva) ? ' · ' + esc(U.syva.merkki) : ''}</span><span>${esc(P[P.length - 1].nimi)}</span></div>`;
   const s = el.querySelector('.slider'), cols = [...el.querySelectorAll('.col')];
   const merkitse = (i, korosta = true) => { s.value = i; s.setAttribute('aria-valuetext', `${P[i].nimi}, ${eur(P[i].verot)}`); cols.forEach((c, k) => c.setAttribute('aria-pressed', korosta && k === i)); };
   s.addEventListener('input', () => { merkitse(Number(s.value)); opts.onValitse && opts.onValitse(Number(s.value)); });
@@ -83,11 +83,11 @@ export function jakauma(el, pysahdykset, ctx, opts = {}) {
   return { aseta: merkitse };
 }
 
-function pallot(n, U) {
-  const teksti = k => U.vaikutus.pallo.replace('{n}', NF.format(k));
-  if (n < 1) return `<div class="solo" style="--p:${Math.max(1, Math.round(n * 100))}"></div><p class="note">${esc(teksti(1))}</p>`;
+// n kokonaisina (● = per) tai osana yhdestä (ympyrä täyttyy osuuden verran). teksti(k) = selite pallolle, osa = selite ympyrälle. Palauttaa { kuva, selite }.
+function pallot(n, teksti, osa, vari = '') {
+  if (n < 1) return { kuva: `<div class="solo${vari}" style="--p:${(n * 100).toFixed(2)}" aria-hidden="true"></div>`, selite: osa };
   const per = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(a => n / a <= 320) || 500, k = Math.round(n / per), w = k > 200 ? 14 : k > 80 ? 18 : 26;
-  return `<div class="dots" aria-hidden="true" style="--w:${w}px;--g:${Math.round(w / 3.5)}px">${Array.from({ length: k }, (_, i) => `<i${i === 0 && per === 1 ? ' class="one"' : ''}></i>`).join('')}</div><p class="note">${esc(teksti(per))}</p>`;
+  return { kuva: `<div class="dots${vari}" aria-hidden="true" style="--w:${w}px;--g:${Math.round(w / 3.5)}px">${Array.from({ length: k }, (_, i) => `<i${i === 0 && per === 1 ? ' class="one"' : ''}></i>`).join('')}</div>`, selite: teksti(per) };
 }
 
 function palkit(rivit, ctx) {
@@ -101,9 +101,11 @@ function palkit(rivit, ctx) {
 // v: { nimi, ala, verot, label?, syva?: { historia, ketju, huomio }, jaa?: { teksti } }
 export function vaikutus(el, v, ctx) {
   if (v.vuosi && v.vuosi !== ctx.vuosi && ctx.vuodet.includes(v.vuosi)) ctx = vuodeksi(ctx, v.vuosi); // muunnos aina summan omalla vuodella
-  const { K, U } = ctx, V = U.vaikutus, L = laske(v.verot, ctx), n = L.ihmiset, min = L.minuutit, ela = L.elamat;
+  const { K, U } = ctx, V = U.vaikutus, O = V.otsikot, L = laske(v.verot, ctx), n = L.ihmiset, min = L.minuutit, ela = L.elamat;
   const a = Math.min(0.9999, min / 1440) * 2 * Math.PI, x = 60 + 56 * Math.sin(a), y = 60 - 56 * Math.cos(a);
   const pros = t => nf(t * 100, t < 0.1 ? 1 : 0) + ' %';
+  const P1 = pallot(n, k => V.pallo.replace('{n}', NF.format(k)), V.palloOsa);
+  const P2 = pallot(ela, k => V.elamaPallo.replace('{n}', NF.format(k)).replace('{v}', ctx.vuosi), V.elamaSelite.replace('{v}', ctx.vuosi), ' light');
   const h = v.syva?.historia, k = v.syva?.ketju, hSum = h ? h.reduce((s, r) => s + r.verot, 0) : 0;
   const hvSum = h ? h.reduce((a, r) => a + henkilovuodet(ctx, r.verot, r.jakso).arvo, 0) : 0, hvArvio = h ? h.some(r => henkilovuodet(ctx, r.verot, r.jakso).arvio) : false;
   el.innerHTML = `
@@ -115,17 +117,22 @@ export function vaikutus(el, v, ctx) {
     </div>${v.jaa ? `<button type="button" class="share" aria-live="polite">${esc(v.jaa.teksti)}</button>` : ''}</div>
     <div class="blocks">
       <div class="block mustard wide"><div>
+        <h3 class="bh">${esc(O.ihmiset)}</h3>
         <p class="big">${esc(n >= 1 ? maara(n) : pros(n))}</p>
         <p class="say">${esc(n >= 1 ? V.ihmiset : V.ihmisetOsa)}</p>
-        <p class="kunta">${L.kunta ? `&gt; <b>${esc(L.kunta.nimi)}</b> · ${esc(NF.format(L.kunta.asukkaat))} ${esc(V.kunta)} ${esc(L.kuntavuosi)}` : ''}</p>
-      </div><div>${pallot(n, U)}</div></div>
+        <p class="note">${esc(V.ihmisetSelite.replace('{pa}', eur(K.perAsukas)).replace('{v}', ctx.vuosi))}</p>
+        <p class="kunta">${L.kunta ? esc(V.kunta.replace('{n}', NF.format(L.kunta.asukkaat)).replace('{v}', L.kuntavuosi)).replace('{kunta}', `<b>${esc(L.kunta.nimi)}</b>`) : ''}</p>
+      </div><div>${P1.kuva}<p class="note">${esc(P1.selite)}</p></div></div>
       <div class="block cobalt">
+        <h3 class="bh">${esc(O.aika)}</h3>
         <svg class="pie" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="pbg"/><path class="pfg" d="M60 60 L60 4 A56 56 0 ${a > Math.PI ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z"/></svg>
-        <p class="big">${esc(kesto(min))}</p><p class="say">${esc(V.aika)}</p><p class="note">${esc(V.vrk)}</p>
+        <p class="big">${esc(kesto(min))}</p><p class="say">${esc(V.aika)}</p><p class="note">${esc(V.vrk.replace('{pm}', eur(K.perMin)))}</p>
       </div>
       <div class="block red">
-        <div class="life" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="big">${esc(ela >= 1 ? maara(ela) : pros(ela))}</p><p class="say">${esc((ela >= 1 ? V.elama : V.elamaOsa).replace('{v}', ctx.vuosi))}</p>
+        <h3 class="bh">${esc(O.elama)}</h3>
+        ${P2.kuva}
+        <p class="big">${esc(ela >= 1 ? maara(ela) : pros(ela))}</p><p class="say">${esc(ela >= 1 ? V.elama : V.elamaOsa)}</p>
+        <p class="note">${esc(P2.selite)}</p>
       </div>
       ${h ? `<div class="block paper wide2"><h3>${esc(U.syva.historia)}</h3><p class="big">≥ ${esc(eur(hSum))}</p><p class="say">${esc(`${hvArvio ? '~' : ''}${NF.format(Math.round(hvSum))} ${U.syva.hv} · ${h.map(r => r.jakso).join(', ')}`)}</p>
         ${palkit(h.map(r => ({ ...r, otsikko: r.jakso })), ctx)}<p class="note">${esc(U.syva.tiedossa)}</p></div>` : ''}
@@ -208,7 +215,10 @@ export function ajassa(el, ctx, opts = {}) {
   const valittu = data.find(d => d.vuosi === ctx.vuosi) || data[data.length - 1];
   const yht = d => d.osat.reduce((a, [, x]) => a + x, 0);
   const iv = data.indexOf(valittu), lahi = i => { const dx = Math.abs(i - iv) * bw; return dx < 60 ? ' lahi' : dx < 110 ? ' lahi2' : ''; }; // valitun vuoden nimiö peittäisi viereisen
-  const svg = `<svg class="tchart" viewBox="0 0 ${W} ${H + 22}" role="img" aria-label="${esc(A.otsikko)}">${data.map((d, i) => {
+  // Vaaka-apuviivat: 3–5 pyöreää arvoa, jotta pylväiden korkeuden voi lukea.
+  const askel = (() => { const r = max / 4, e = 10 ** Math.floor(Math.log10(r)), m = r / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; })();
+  const viivat = Array.from({ length: Math.floor(max / askel) }, (_, i) => (i + 1) * askel);
+  const svg = `<svg class="tchart" viewBox="0 0 ${W} ${H + 22}" role="img" aria-label="${esc(A.otsikko)}">${viivat.map(t => { const yy = H - t / max * (H - 8); return `<g class="grid" aria-hidden="true"><line x1="0" x2="${W}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}"/><text x="2" y="${(yy - 5).toFixed(1)}">${esc(fmt(t))}</text></g>`; }).join('')}${data.map((d, i) => {
     let y = H; const x = i * bw + bw * 0.12, w = bw * 0.76;
     return `<g data-v="${d.vuosi}" tabindex="${d === valittu ? 0 : -1}" role="button" aria-label="${esc(`${d.vuosi}${d.ennakko ? '*' : ''}: ${fmt(yht(d))}`)}" class="${d.vuosi === valittu.vuosi ? 'on' : ''}${d.ennakko ? ' enn' : ''}"><title>${esc(`${d.vuosi}${d.ennakko ? '*' : ''}: ${fmt(yht(d))}`)}</title>
       <rect class="hit" x="${(i * bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H}"/>${d.osat.map(([k, v]) => { const h = v / max * (H - 8); y -= h; return `<rect class="s-${k}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(0, h).toFixed(1)}"/>`; }).join('')}
