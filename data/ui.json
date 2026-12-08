@@ -53,14 +53,14 @@
  },
  "vaikutus": {
   "verot": "Verot",
-  "ihmiset": "asukkaan julkiset menot vuodeksi",
-  "ihmisetOsa": "yhden asukkaan julkisista menoista vuodeksi",
+  "ihmiset": "asukkaan julkiset menot vuodeksi.",
+  "ihmisetOsa": "yhden asukkaan julkisista menoista vuodeksi.",
   "kunta": "Suurin kunta, jossa asuu tätä vähemmän ihmisiä: {kunta} ({n} asukasta, {v})",
-  "aika": "Näin kauan summa riittäisi kaikkiin julkisiin menoihin.",
-  "elama": "ihmiselämän julkiset menot",
-  "elamaOsa": "yhden ihmisen koko elämän julkisista menoista",
-  "pallo": "● = {n} asukas",
-  "vrk": "Julkiset menot ovat {pm} minuutissa. Koko ympyrä = vuorokausi.",
+  "aika": "Niin nopeasti koko julkinen sektori käyttää saman summan.",
+  "elama": "asukkaan koko elämän (80 vuotta) julkiset menot.",
+  "elamaOsa": "yhden asukkaan koko elämän (80 vuotta) julkisista menoista.",
+  "pallo": "● = {n} asukkaan vuosi",
+  "vrk": "Julkisia menoja on {pm} joka minuutti. Koko ympyrä = vuorokausi.",
   "arki": "Jos koko summa käytettäisiin yhteen palveluun (vuoden {v} hinnoin)",
   "jaa": "Kopioi linkki",
   "kopioitu": "Kopioitu",
@@ -68,14 +68,15 @@
   "rajaus": "Maksaja on veron lakisääteinen maksaja, ei välttämättä se, joka veron lopulta kantaa. Mukana on vain tulovero (henkilöt) tai yhteisövero (yritykset), ei esimerkiksi arvonlisäveroa tai työnantajamaksuja.",
   "jako": "Vuonna {v} julkiset menot olivat {menot} asukasta kohden. Siitä {verot} rahoitettiin veroilla, {muut} muilla tuloilla ja {velka} alijäämällä eli nettoluotonotolla. Yllä olevat vertailut käyttävät vain veroilla rahoitettua osaa.",
   "otsikot": {
-   "ihmiset": "Yhden asukkaan vuosi",
-   "aika": "Kaikki julkiset menot",
-   "elama": "Yksi ihmiselämä (80 vuotta)"
+   "ihmiset": "Yksi asukas, yksi vuosi",
+   "aika": "Koko julkinen sektori",
+   "elama": "Yksi asukas, koko elämä"
   },
-  "ihmisetSelite": "Laskettu veroilla rahoitetusta osasta: {pa} asukasta kohden vuonna {v}.",
-  "palloOsa": "Koko ympyrä = yhden asukkaan vuosi",
-  "elamaSelite": "Vuoden {v} tasolla. Koko ympyrä = 80 vuotta.",
-  "elamaPallo": "Vuoden {v} tasolla. ● = {n} ihmiselämä"
+  "ihmisetSelite": "Veroilla rahoitetaan vuodessa keskimäärin {pa} julkisia menoja jokaista asukasta kohden ({v}): eläkkeitä, etuuksia, terveydenhuoltoa, koulutusta ja kaikkea muuta.",
+  "palloOsa": "Koko ympyrä = yhden asukkaan vuosi ({pa})",
+  "elamaSelite": "Koko ympyrä = 80 vuotta. Laskettu vuoden {v} tasolla: 80 × {pa}.",
+  "elamaPallo": "● = {n} ihmiselämä. Laskettu vuoden {v} tasolla: 80 × {pa}.",
+  "ennen": "Nämä verot kattavat"
  },
  "laskenta": {
   "otsikko": "Laskenta",

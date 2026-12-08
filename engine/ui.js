@@ -104,8 +104,9 @@ export function vaikutus(el, v, ctx) {
   const { K, U } = ctx, V = U.vaikutus, O = V.otsikot, L = laske(v.verot, ctx), n = L.ihmiset, min = L.minuutit, ela = L.elamat;
   const a = Math.min(0.9999, min / 1440) * 2 * Math.PI, x = 60 + 56 * Math.sin(a), y = 60 - 56 * Math.cos(a);
   const pros = t => nf(t * 100, t < 0.1 ? 1 : 0) + ' %';
-  const P1 = pallot(n, k => V.pallo.replace('{n}', NF.format(k)), V.palloOsa);
-  const P2 = pallot(ela, k => V.elamaPallo.replace('{n}', NF.format(k)).replace('{v}', ctx.vuosi), V.elamaSelite.replace('{v}', ctx.vuosi), ' light');
+  const pa = eur(K.perAsukas), tayta = t => t.replace('{pa}', pa).replace('{v}', ctx.vuosi).replace('{pm}', eur(K.perMin));
+  const P1 = pallot(n, k => tayta(V.pallo.replace('{n}', NF.format(k))), tayta(V.palloOsa));
+  const P2 = pallot(ela, k => tayta(V.elamaPallo.replace('{n}', NF.format(k))), tayta(V.elamaSelite), ' light');
   const h = v.syva?.historia, k = v.syva?.ketju, hSum = h ? h.reduce((s, r) => s + r.verot, 0) : 0;
   const hvSum = h ? h.reduce((a, r) => a + henkilovuodet(ctx, r.verot, r.jakso).arvo, 0) : 0, hvArvio = h ? h.some(r => henkilovuodet(ctx, r.verot, r.jakso).arvio) : false;
   el.innerHTML = `
@@ -118,19 +119,21 @@ export function vaikutus(el, v, ctx) {
     <div class="blocks">
       <div class="block mustard wide"><div>
         <h3 class="bh">${esc(O.ihmiset)}</h3>
+        <p class="say pre">${esc(V.ennen)}</p>
         <p class="big">${esc(n >= 1 ? maara(n) : pros(n))}</p>
         <p class="say">${esc(n >= 1 ? V.ihmiset : V.ihmisetOsa)}</p>
-        <p class="note">${esc(V.ihmisetSelite.replace('{pa}', eur(K.perAsukas)).replace('{v}', ctx.vuosi))}</p>
+        <p class="note">${esc(tayta(V.ihmisetSelite))}</p>
         <p class="kunta">${L.kunta ? esc(V.kunta.replace('{n}', NF.format(L.kunta.asukkaat)).replace('{v}', L.kuntavuosi)).replace('{kunta}', `<b>${esc(L.kunta.nimi)}</b>`) : ''}</p>
       </div><div>${P1.kuva}<p class="note">${esc(P1.selite)}</p></div></div>
       <div class="block cobalt">
         <h3 class="bh">${esc(O.aika)}</h3>
         <svg class="pie" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="pbg"/><path class="pfg" d="M60 60 L60 4 A56 56 0 ${a > Math.PI ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z"/></svg>
-        <p class="big">${esc(kesto(min))}</p><p class="say">${esc(V.aika)}</p><p class="note">${esc(V.vrk.replace('{pm}', eur(K.perMin)))}</p>
+        <p class="big">${esc(kesto(min))}</p><p class="say">${esc(V.aika)}</p><p class="note">${esc(tayta(V.vrk))}</p>
       </div>
       <div class="block red">
         <h3 class="bh">${esc(O.elama)}</h3>
         ${P2.kuva}
+        <p class="say pre">${esc(V.ennen)}</p>
         <p class="big">${esc(ela >= 1 ? maara(ela) : pros(ela))}</p><p class="say">${esc(ela >= 1 ? V.elama : V.elamaOsa)}</p>
         <p class="note">${esc(P2.selite)}</p>
       </div>

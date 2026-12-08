@@ -106,6 +106,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outlin
 .pbg{fill:none;stroke:var(--white);stroke-width:2.5}.pfg{fill:var(--white)}
 .solo.light{width:clamp(84px,10vw,128px);height:clamp(84px,10vw,128px);margin-bottom:22px;background:conic-gradient(var(--white) calc(var(--p)*1%),rgb(255 253 248/.22) 0)}
 .dots.light{margin-bottom:22px}.dots.light i{background:var(--white)}
+.say.pre{margin:0 0 10px}
 .bh{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 18px}
 .jlead{margin:-12px 0 24px;font-size:clamp(16px,1.6vw,19px)}
 .tchart .grid line{stroke:rgb(21 21 21/.12);stroke-width:1}.tchart .grid text{text-anchor:start;font-size:12px;paint-order:stroke;stroke:var(--white);stroke-width:4px;stroke-linejoin:round}
