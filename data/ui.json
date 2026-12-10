@@ -23,7 +23,7 @@
   "ylin10": "ylin 10 % tulonsaajista",
   "seur40": "seuraavat 40 %",
   "alin50": "alin 50 % ja tulottomat",
-  "tuloveroista": "tulonsaajien tuloveroista"
+  "tuloveroista": "henkilöiden tuloveroista"
  },
  "palvelut": {
   "otsikko": "Menot asukasta kohden tehtävittäin",
@@ -36,8 +36,8 @@
   "yritykset": "Yritykset",
   "asteikko": "Pylvään korkeus = veroa yhtä maksajaa kohden (logaritminen asteikko)",
   "oma": "Tai kirjoita omat tuloverosi verotuspäätöksestä (ilman kirkollisveroa), euroa vuodessa",
-  "keskiarvo": "Tuloverot keskimäärin tulonsaajaa kohden",
-  "hloa": "tulonsaajaa",
+  "keskiarvo": "Tuloverot keskimäärin henkilöä kohden",
+  "hloa": "henkilöä",
   "yht": "yhteensä",
   "sina": "Antamasi summa",
   "lahin": "lähin tuloryhmä",
@@ -49,7 +49,7 @@
   "yhteisovero": "yhteisövero (maksuunpantu)",
   "vuodet": "Verovuodet",
   "nayta": "Näytä",
-  "ohje": "Tulonsaajien tuloverot tuloryhmittäin tai suurimpien yritysten yhteisöverot. Valitse ryhmä tai yritys napauttamalla pylvästä tai siirtämällä liukusäädintä."
+  "ohje": "Henkilöiden tuloverot tuloryhmittäin tai suurimpien yritysten yhteisöverot. Valitse ryhmä tai yritys napauttamalla pylvästä tai siirtämällä liukusäädintä."
  },
  "vaikutus": {
   "verot": "Verot",
@@ -65,7 +65,7 @@
   "jaa": "Kopioi linkki",
   "kopioitu": "Kopioitu",
   "arvio": "arvio: lähteen hinta {v}, muunnettu hintaindeksillä",
-  "rajaus": "Maksaja on veron lakisääteinen maksaja, ei välttämättä se, joka veron lopulta kantaa. Mukana on vain tulovero (tulonsaajat) tai yhteisövero (yritykset), ei esimerkiksi arvonlisäveroa tai työnantajamaksuja.",
+  "rajaus": "Maksaja on veron lakisääteinen maksaja, ei välttämättä se, joka veron lopulta kantaa. Mukana on vain tulovero (henkilöt) tai yhteisövero (yritykset), ei esimerkiksi arvonlisäveroa tai työnantajamaksuja.",
   "jako": "Vuonna {v} julkiset menot olivat {menot} asukasta kohden. Siitä {verot} rahoitettiin veroilla, {muut} muilla tuloilla ja {velka} alijäämällä eli nettoluotonotolla. Yllä olevat vertailut käyttävät vain veroilla rahoitettua osaa.",
   "otsikot": {
    "ihmiset": "Yksi asukas, yksi vuosi",
@@ -115,7 +115,7 @@
    },
    {
     "nimi": "Ylin 1 %",
-    "kaava": "virallinen tuloluokkaraja, jonka yläpuolella on lähimmin 1 % tulonsaajista (veronalaisia tuloja saaneista)"
+    "kaava": "virallinen tuloluokkaraja, jonka yläpuolella on lähimmin 1 % veronalaisia tuloja saaneista henkilöistä"
    }
   ]
  },
