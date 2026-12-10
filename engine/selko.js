@@ -151,7 +151,7 @@ export function kymmenykset(ctx, v = ctx.vuosi) {
   const F = ctx.D.kymmenykset, vv = lahinVuosi(F, v); if (vv === null) return null;
   // Tuloverot ilman kirkollisveroa: seurakunnat eivät kuulu julkisyhteisöihin, joten kirkollisvero ei rahoita julkisia menoja.
   const g = (r, m) => arvo(F, vv, r, m) ?? 0, tv = r => g(r, 'tuloverot') - g(r, 'kirkollisvero');
-  const ryhmat = Array.from({ length: 10 }, (_, i) => String(i + 1)).map(r => ({ id: r, nimi: F.tunnukset[r], henkilot: g(r, 'henkilot'), tulot: g(r, 'tulot'), tuloverot: tv(r) }));
+  const ryhmat = Array.from({ length: 10 }, (_, i) => String(i + 1)).map(r => ({ id: r, nimi: ctx.U?.jakauma?.ryhmat?.[r] || F.tunnukset[r], henkilot: g(r, 'henkilot'), tulot: g(r, 'tulot'), tuloverot: tv(r) }));
   return { vuosi: vv, ryhmat, kaikki: { henkilot: g('SS', 'henkilot'), tuloverot: tv('SS') }, ilman: { henkilot: g('99', 'henkilot'), tuloverot: tv('99') },
     tulollisia: ryhmat.reduce((a, r) => a + r.henkilot, 0) };
 }
