@@ -22,7 +22,7 @@
   "pv": "päivää",
   "ylin10": "suurituloisimmat 10 %",
   "seur40": "seuraavat 40 %",
-  "alin50": "pienituloisimmat 50 % ja ihmiset ilman tuloja",
+  "alin50": "pienituloisin puolet ja tulottomat",
   "tuloveroista": "ihmisten tuloveroista"
  },
  "palvelut": {
@@ -43,7 +43,7 @@
   "lahin": "lähin tuloryhmä",
   "sija": "suurin",
   "tuloverot": "tuloverot",
-  "kymmenys": "10 % ihmisistä, joilla on tuloja",
+  "kymmenys": "",
   "ylin": "Suurituloisimmat {p} %",
   "raja": "tulot vähintään {raja} € vuodessa",
   "yhteisovero": "yhteisövero eli yrityksen tulovero",

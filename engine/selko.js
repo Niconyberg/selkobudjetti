@@ -174,7 +174,7 @@ export function huippuryhma(ctx, tavoite, v = ctx.vuosi) {
 // Pysähdykset liukusäätimeen, pienimmästä suurimpaan: { nimi, ala, verot, ryhma?, yks?, slug?, vuosi }
 export function tuloluokat(ctx) {
   const { U } = ctx, J = U.jakauma, k = kymmenykset(ctx); if (!k) return [];
-  const ala = (n, t, osuus) => `${osuus} · ${NF.format(n)} ${J.hloa} · ${J.tuloverot} ${J.yht} ${eur(t)} (${k.vuosi})`;
+  const ala = (n, t, osuus) => [osuus, `${NF.format(n)} ${J.hloa}`, `${J.tuloverot} ${J.yht} ${eur(t)} (${k.vuosi})`].filter(Boolean).join(' · ');
   const p = k.ryhmat.map(r => ({ id: r.id, nimi: r.nimi, verot: r.tuloverot / r.henkilot, ryhma: true, vuosi: k.vuosi, ala: ala(r.henkilot, r.tuloverot, J.kymmenys) }));
   [0.01, 0.001].forEach(t => {
     const h = huippuryhma(ctx, t); if (!h) return;
