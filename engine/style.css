@@ -104,9 +104,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outlin
 .solo{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--ink) calc(var(--p)*1%),rgb(21 21 21/.14) 0)}
 .pie{width:clamp(84px,10vw,128px);display:block;margin-bottom:22px}
 .pbg{fill:none;stroke:var(--white);stroke-width:2.5}.pfg{fill:var(--white)}
-.life{display:flex;gap:6px;align-items:flex-end;height:clamp(84px,10vw,128px);margin-bottom:22px}
-.life i{background:var(--white);border-radius:50%;aspect-ratio:1}
-.life i:nth-child(1){width:14%}.life i:nth-child(2){width:22%}.life i:nth-child(3){width:30%}.life i:nth-child(4){width:22%}.life i:nth-child(5){width:14%}
+.solo.light{width:clamp(84px,10vw,128px);height:clamp(84px,10vw,128px);margin-bottom:22px;background:conic-gradient(var(--white) calc(var(--p)*1%),rgb(255 253 248/.22) 0)}
+.dots.light{margin-bottom:22px}.dots.light i{background:var(--white)}
+.say.pre{margin:0 0 10px}
+.bh{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 18px}
+.jlead{margin:-12px 0 24px;font-size:clamp(16px,1.6vw,19px)}
+.tchart .grid line{stroke:rgb(21 21 21/.12);stroke-width:1}.tchart .grid text{text-anchor:start;font-size:12px;paint-order:stroke;stroke:var(--white);stroke-width:4px;stroke-linejoin:round}
+.col:first-child span,.col:last-child span{visibility:visible}
 .arkih{margin:clamp(36px,5vw,64px) 0 8px;font-size:clamp(20px,2.2vw,26px)}
 .arki{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;border-top:3px solid var(--white)}
 .arki div{padding:20px 0;border-bottom:1.5px solid rgb(255 253 248/.45)}
